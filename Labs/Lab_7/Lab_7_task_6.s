@@ -1,12 +1,17 @@
-addi x5, x0, 4
-addi x6, x0, 0
-
-loop:
-beq  x5, x0, done
-add  x6, x6, x5
-addi x5, x5, -1
-beq  x0, x0, loop
-
-done:
-addi x17, x0, 10
-ecall
+.data
+a: .word 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+.text
+lui a0, 0x10000
+addi t0, zero, 0
+lw t1, 0(a0)
+lw t2, 64(a0)
+beqz t0, bit0
+lw t3, 128(a0)
+j probe
+bit0:
+    lw t3, 16(a0)
+probe:
+    lw t1, 0(a0)
+    lw t2, 64(a0)
+    addi a7, zero, 10
+    ecall
